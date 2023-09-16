@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="PesantrenKu"
+        android:label="Yayasan DIM"
         android:name="${applicationName}"
         android:icon="@mipmap/launcher_icon">
         <activity
@@ -24,6 +24,8 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <meta-data android:name="com.google.android.geo.API_KEY"
+               android:value="AIzaSyBmDuRNER7OUMQ4hQBkr0q4hdFe53fCQpU"/>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

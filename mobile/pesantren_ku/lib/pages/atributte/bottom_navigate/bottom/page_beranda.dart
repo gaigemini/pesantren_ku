@@ -2,8 +2,11 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
 import 'package:page_transition/page_transition.dart';
+import 'package:pesantren_ku/models/app_account_model.dart';
 import 'package:pesantren_ku/pages/atributte/lainnya/page_lainnya.dart';
 import 'package:pesantren_ku/pages/atributte/page_beranda/page_buletin.dart';
 import 'package:pesantren_ku/pages/atributte/page_beranda/page_faq.dart';
@@ -15,7 +18,13 @@ import 'package:pesantren_ku/pages/atributte/page_beranda/page_staff.dart';
 import 'package:pesantren_ku/pages/atributte/page_beranda/page_tugas.dart';
 import 'package:pesantren_ku/utils/config/config.dart';
 import 'package:pesantren_ku/utils/localization/localization_constans.dart';
+import 'package:pesantren_ku/utils/logger.dart';
+import 'package:pesantren_ku/utils/open_setting_location.dart';
+import 'package:pesantren_ku/utils/provider/profile.dart';
 import 'package:pesantren_ku/widget/custom_card_buletin.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:geolocator/geolocator.dart' as geo;
 
 class PageBeranda extends StatefulWidget {
   const PageBeranda({super.key});
@@ -31,12 +40,52 @@ class _PageBerandaState extends State<PageBeranda> {
   );
 
   late bool _isLoading;
-  bool absenPulangDone = false;
+  bool isAbsen = false;
+  geo.Position? position;
+
+  String alamatAbsen = '';
+
+  void initAbsen() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      isAbsen = prefs.getBool(Config.isAbsenString) ?? false;
+      _isLoading = true;
+    });
+  }
+
+  _processGetLocation() async {
+    final geo.Position p = await geo.Geolocator.getCurrentPosition(desiredAccuracy: geo.LocationAccuracy.bestForNavigation);
+    try {
+      setState(() => position = p );
+    } catch (e) {
+      Logger('locationpicker error');
+      Logger(e.toString());
+      position = null;
+    }
+  }
+
+  _getLocation() async {
+    if(await geo.Geolocator.isLocationServiceEnabled() == true) {
+      geo.LocationPermission permission = await geo.Geolocator.checkPermission();
+      if (permission == geo.LocationPermission.always || permission == geo.LocationPermission.whileInUse) {
+        _processGetLocation();
+      } else {
+        geo.LocationPermission permission = await geo.Geolocator.requestPermission();
+        if (permission == geo.LocationPermission.always || permission == geo.LocationPermission.whileInUse) {
+          _processGetLocation();
+        } else {
+          _getLocation();
+        }
+      }
+    } else {
+      openLocationSetting();
+    }
+  }
 
   @override
   void initState() {
-    _isLoading = true;
-    Future.delayed(const Duration(milliseconds: 300), () {});
+    initAbsen();
+    _getLocation();
     super.initState();
   }
 
@@ -71,7 +120,7 @@ class _PageBerandaState extends State<PageBeranda> {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  getTranslated(context, 'anda_akan_melakukan_absen_masuk_di'),
+                  getTranslated(context, !isAbsen ? 'anda_akan_melakukan_absen_masuk_di' : 'anda_akan_melakukan_absen_pulang_di'),
                   style: GoogleFonts.lato(
                     wordSpacing: 1,
                     letterSpacing: 1,
@@ -81,7 +130,7 @@ class _PageBerandaState extends State<PageBeranda> {
                 ),
                 const SizedBox(height: 15),
                 Text(
-                  'Jl. Raya Cipadung No. 1, RT.001/RW.012, Cibiru, Bandung, Jawa Barat 40614, Indonesia',
+                  alamatAbsen,
                   style: GoogleFonts.lato(
                     height: 1.5,
                     wordSpacing: 1,
@@ -105,12 +154,13 @@ class _PageBerandaState extends State<PageBeranda> {
                         ),
                       ),
                       TextButton(
-                        onPressed: () {
-                          Navigator.pop(context);
+                        onPressed: () async {
+                          final SharedPreferences prefs = await SharedPreferences.getInstance();
+                          prefs.setBool(Config.isAbsenString, !isAbsen);
+                          setState(() => isAbsen = !isAbsen );
+                          // if(mounted) Navigator.pop(context);
+
                           _showAbsenFinish();
-                          setState(() {
-                            absenPulangDone = true;
-                          });
                         },
                         child: const Text('OK'),
                         style: TextButton.styleFrom(
@@ -227,7 +277,7 @@ class _PageBerandaState extends State<PageBeranda> {
                 ),
                 const SizedBox(height: 13),
                 Text(
-                  '2022-09-05 15:01:30',
+                  DateFormat.yMEd(getTranslated(context, 'locale')).add_Hm().format(DateTime.now()),
                   style: GoogleFonts.lato(
                     wordSpacing: 1,
                     letterSpacing: 1,
@@ -263,6 +313,7 @@ class _PageBerandaState extends State<PageBeranda> {
 
   @override
   Widget build(BuildContext context) {
+    final AppAccountModel? appAccountModel = context.watch<LoginProvider>().getAppAccountModel;
     return LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
       return Scaffold(
@@ -342,60 +393,75 @@ class _PageBerandaState extends State<PageBeranda> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            'Tue, 05-09-2023 15:01:30',
-                            style: GoogleFonts.lato(
-                              wordSpacing: 2,
-                              fontSize: 13,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(height: 15),
-                          Text(
-                            'Hi,User!',
-                            style: GoogleFonts.lato(
-                              wordSpacing: 2,
-                              fontSize: 13,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            absenPulangDone
-                                ? getTranslated(
-                                    context, 'silakan_lakukan_absen_keluar')
-                                : getTranslated(
-                                    context, 'silahkan_lakukan_absen_masuk'),
-                            style: GoogleFonts.lato(
-                              wordSpacing: 2,
-                              fontSize: 10,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          TextButton(
-                            onPressed: () {
-                              setState(() {
-                                _isLoading = true;
-                              });
-                              _showWait();
-                            },
-                            style: TextButton.styleFrom(
-                              backgroundColor: ConfigColor.colorGreen1,
-                            ),
-                            child: Text(
-                              absenPulangDone
-                                  ? getTranslated(context, 'absen_keluar')
-                                  : getTranslated(context, 'absen_masuk'),
-                              style: TextStyle(
-                                color: Colors.white,
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Text(
+                              DateFormat.yMEd(getTranslated(context, 'locale')).add_Hm().format(DateTime.now()),
+                              style: GoogleFonts.lato(
+                                wordSpacing: 2,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
                               ),
                             ),
-                          ),
-                        ],
+                            const SizedBox(height: 15),
+                            Text(
+                              'Hi, ${appAccountModel != null ? appAccountModel.email : ''}!',
+                              style: GoogleFonts.lato(
+                                wordSpacing: 2,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            const SizedBox(height: 10),
+                            Text(
+                              isAbsen
+                                  ? getTranslated(
+                                      context, 'silakan_lakukan_absen_keluar')
+                                  : getTranslated(
+                                      context, 'silahkan_lakukan_absen_masuk'),
+                              style: GoogleFonts.lato(
+                                wordSpacing: 2,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            TextButton(
+                              onPressed: () {
+                                if(position!=null){
+                                  placemarkFromCoordinates(position!.latitude, position!.longitude, localeIdentifier: 'en').then((value) async {
+                                    setState(() {
+                                      alamatAbsen = '${value[0].name}, ${value[0].street}, ${value[0].locality}, ${value[0].subAdministrativeArea}, ${value[0].administrativeArea} ${value[0].postalCode}';
+                                    });
+                                  });
+                                } else {
+                                  _getLocation();
+                                }
+
+                                setState(() {
+                                  _isLoading = true;
+                                });
+                                _showWait();
+
+                              },
+                              style: TextButton.styleFrom(
+                                backgroundColor: ConfigColor.colorGreen1,
+                              ),
+                              child: Text(
+                                isAbsen
+                                    ? getTranslated(context, 'absen_keluar')
+                                    : getTranslated(context, 'absen_masuk'),
+                                style: TextStyle(
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                       if (constraints.maxWidth > 300)
                         Column(
@@ -405,7 +471,7 @@ class _PageBerandaState extends State<PageBeranda> {
                               height: 140,
                               width: 170,
                               child: Image.asset(
-                                absenPulangDone
+                                isAbsen
                                     ? 'assets/images/delivery-man.png'
                                     : 'assets/images/working.png',
                               ),

@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
-
+import 'package:google_sign_in/google_sign_in.dart';
 part 'config_color.dart';
-
-enum Environment { production, development }
-
-enum TokenLabel { none, xa, tokenId }
-
-enum FetchDataMethod { get, post, put, delete }
-
+part 'config_enum.dart';
+part 'config_image.dart';
 class Config {
   Config();
   static String defaultFont = 'Poppins';
-  static Environment env = Environment.development;
+  static Environment env = Environment.production;
 
-  static String domain = env == Environment.production
-      ? ''
-      : 'https://api-alkitab.herokuapp.com/v2/';
+  static String isAbsenString = 'is_absen';
+  static GoogleSignIn googleSignIn = GoogleSignIn(
+    scopes: <String>[
+      'email',
+    ],
+  );
+
+  //App domain API
+  static String domain = env == Environment.production ? 'https://pujakesuma.gnusa.id/service/' : '';
 }

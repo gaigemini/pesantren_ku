@@ -1,15 +1,21 @@
 // ignore_for_file: deprecated_member_use, unused_element
 
+import 'dart:typed_data';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:pesantren_ku/pages/atributte/bottom_navigate/page_profile.dart/page_edit_profile.dart';
 import 'package:pesantren_ku/pages/atributte/bottom_navigate/page_profile.dart/page_ganti_pass.dart';
 import 'package:pesantren_ku/pages/atributte/bottom_navigate/page_profile.dart/page_tentang.dart';
+import 'package:pesantren_ku/pages/login.dart';
+import 'package:pesantren_ku/services/server/server_cbor.dart';
 import 'package:pesantren_ku/utils/config/config.dart';
 import 'package:pesantren_ku/pages/atributte/bottom_navigate/page_profile.dart/page_sett.dart';
 import 'package:pesantren_ku/utils/localization/localization_constans.dart';
+import 'package:pesantren_ku/utils/msg_reader.dart';
 import 'package:pesantren_ku/widget/testi.dart';
+import 'package:pesantren_ku/widget/toast_custom.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PageProfile extends StatefulWidget {
@@ -47,8 +53,27 @@ class _PageProfileState extends State<PageProfile>
                   color: ConfigColor.colorRed,
                 ),
               ),
-              onPressed: () {
-                Navigator.pop(context);
+              onPressed: () async {
+                final SharedPreferences prefs = await SharedPreferences.getInstance();
+                fetchDataCbor(
+                  'auth/logout',
+                  method: FetchDataMethod.post,
+                ).then((Uint8List list) async {
+                  final Map<String, dynamic>? value = MsgReader.readReceivedData(list).toJson() as Map<String, dynamic>?;
+                  if(value!['status'] == 0){
+
+                    await Config.googleSignIn.signOut();
+
+                    prefs.clear();
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute<void>(builder: (_) => const LoginBody()),
+                      ModalRoute.withName('/home'),
+                    );
+                  } else {
+                    showToast(value.containsKey('message') ? value['message'].toString() : (getTranslated(context, 'error_server')));
+                  }
+                });
               },
             ),
             CupertinoActionSheetAction(

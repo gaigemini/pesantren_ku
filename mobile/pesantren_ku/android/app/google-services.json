@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "717112318978",
+    "project_id": "pesantrenku-5771c",
+    "storage_bucket": "pesantrenku-5771c.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:717112318978:android:6604308a97aee151341b1b",
+        "android_client_info": {
+          "package_name": "id.ipm.pesantren_ku"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "717112318978-37nm80508ggtqlgpolnr084eacl2ack3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "id.ipm.pesantren_ku",
+            "certificate_hash": "f75b0cea546e04d335afbec25c4cb180f60bb992"
+          }
+        },
+        {
+          "client_id": "717112318978-s2qgsd12j47veck61igm1mlu2guhqfs7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "id.ipm.pesantren_ku",
+            "certificate_hash": "9a0878c3559023812c91e7e2fde57e8e6a83e2d4"
+          }
+        },
+        {
+          "client_id": "717112318978-jumjr9o71i29tmjtmpasrgtfhdn5pcf1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCFz7x2zLDHQ0rFtczy_Uj2J39sZxuZ2Og"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "717112318978-jumjr9o71i29tmjtmpasrgtfhdn5pcf1.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

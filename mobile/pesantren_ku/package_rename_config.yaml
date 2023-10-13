@@ -1,0 +1,6 @@
+package_rename_config:
+  android:
+    app_name: Pesantrenku
+    package_name: id.ipm.pesantren_ku
+    override_old_package: com.example.pesantren_ku
+    lang: kotlin

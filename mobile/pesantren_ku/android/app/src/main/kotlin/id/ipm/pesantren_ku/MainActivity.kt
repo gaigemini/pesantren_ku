@@ -1,4 +1,4 @@
-package com.example.pesantren_ku
+package id.ipm.pesantren_ku
 
 import io.flutter.embedding.android.FlutterActivity
 

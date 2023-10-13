@@ -3,9 +3,13 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
+import 'package:pesantren_ku/pages/atributte/page_beranda/kelas/tampilkan_semua/page_semu_tugas.dart';
 import 'package:pesantren_ku/pages/atributte/page_beranda/page_view_kelas/page_mentor_detail.dart';
 import 'package:pesantren_ku/pages/atributte/page_beranda/page_view_kelas/page_view_mentor.dart';
+import 'package:pesantren_ku/pages/atributte/page_beranda/kelas/tabbar_kelas/page_tugas_individu.dart';
+import 'package:pesantren_ku/pages/atributte/page_beranda/kelas/tabbar_kelas/page_update.dart';
 import 'package:pesantren_ku/utils/config/config.dart';
+import 'package:pesantren_ku/utils/localization/localization_constans.dart';
 import 'package:pesantren_ku/widget/custom_back_button.dart';
 import 'package:pesantren_ku/widget/page_custom_class.dart';
 
@@ -16,7 +20,20 @@ class PageKelas extends StatefulWidget {
   State<PageKelas> createState() => _PageKelasState();
 }
 
-class _PageKelasState extends State<PageKelas> {
+class _PageKelasState extends State<PageKelas> with TickerProviderStateMixin {
+  late TabController _tabController;
+
+  @override
+  void initState() {
+    _tabController = TabController(length: 2, vsync: this);
+    _tabController.addListener(_handleTabSelection);
+    super.initState();
+  }
+
+  void _handleTabSelection() {
+    setState(() {});
+  }
+
   List<Widget> _screen = <Widget>[
     const Button1(),
     const Button2(),
@@ -357,9 +374,80 @@ class _PageKelasState extends State<PageKelas> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
-              const Text(
+              Text(
+                getTranslated(context, 'tugas_anda'),
+                style: GoogleFonts.lato(
+                  wordSpacing: 2,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              InkWell(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    PageTransition<void>(
+                      child: const PageSemuaTugas(),
+                      type: PageTransitionType.fade,
+                    ),
+                  );
+                },
+                child: Text(
+                  getTranslated(context, 'tampilkan_semua'),
+                  style: GoogleFonts.lato(
+                    wordSpacing: 2,
+                    fontSize: 14,
+                    color: ConfigColor.colorGreen1,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 15),
+          DefaultTabController(
+            length: 2,
+            child: SizedBox(
+              height: 350,
+              child: Column(
+                children: <Widget>[
+                  ColoredBox(
+                    color: Theme.of(context).colorScheme.background,
+                    child: TabBar(
+                      controller: _tabController,
+                      indicatorColor: ConfigColor.colorGreen1,
+                      unselectedLabelColor: ConfigColor.colorGreen1,
+                      tabs: <Widget>[
+                        const Tab(
+                          text: 'Update',
+                        ),
+                        Tab(
+                          text: getTranslated(context, 'cek_tugas'),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: TabBarView(
+                      physics: const NeverScrollableScrollPhysics(),
+                      controller: _tabController,
+                      children: const <Widget>[
+                        PageUpdate(),
+                        PageTugasIndividu(),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 30),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: <Widget>[
+              Text(
                 'Timelines',
-                style: TextStyle(
+                style: GoogleFonts.lato(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),

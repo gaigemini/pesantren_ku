@@ -29,7 +29,7 @@ class _PageTambahLaporanState extends State<PageTambahLaporan> {
           leading: const ButtonBack(),
           elevation: 0.5,
           title: Text(
-            'Tambah Laporan',
+            getTranslated(context, 'tambah_laporan'),
             style: Theme.of(context).textTheme.displayLarge!.copyWith(
                   fontSize: 19,
                   color: ConfigColor.colorWhite,
@@ -45,7 +45,7 @@ class _PageTambahLaporanState extends State<PageTambahLaporan> {
             ),
             children: <Widget>[
               Text(
-                'Judul Laporan',
+                getTranslated(context, 'judul_laporan'),
                 style: GoogleFonts.lato(
                   fontSize: 12,
                 ),
@@ -71,7 +71,7 @@ class _PageTambahLaporanState extends State<PageTambahLaporan> {
                       color: ConfigColor.colorMenu.withOpacity(0.8),
                     ),
                     enabledBorder: InputBorder.none,
-                    hintText: getTranslated(context, 'Isi Judul Laporan'),
+                    hintText: getTranslated(context, 'isi_judul_laporan'),
                     floatingLabelBehavior: FloatingLabelBehavior.auto,
                     contentPadding: const EdgeInsets.symmetric(
                         vertical: 15, horizontal: 15),
@@ -80,7 +80,7 @@ class _PageTambahLaporanState extends State<PageTambahLaporan> {
               ),
               const SizedBox(height: 20),
               Text(
-                'Deskripsi',
+                getTranslated(context, 'deskripsi_laporan'),
                 style: GoogleFonts.lato(
                   fontSize: 12,
                 ),
@@ -106,7 +106,7 @@ class _PageTambahLaporanState extends State<PageTambahLaporan> {
                       fontSize: 13,
                       color: ConfigColor.colorMenu.withOpacity(0.8),
                     ),
-                    hintText: getTranslated(context, 'Isi Deskripsi Laporan'),
+                    hintText: getTranslated(context, 'isi_deskripsi_laporan'),
                     floatingLabelBehavior: FloatingLabelBehavior.auto,
                     contentPadding: const EdgeInsets.symmetric(
                         vertical: 15, horizontal: 15),
@@ -115,38 +115,34 @@ class _PageTambahLaporanState extends State<PageTambahLaporan> {
               ),
               const SizedBox(height: 20),
               Text(
-                'Upload Foto Laporan',
+                getTranslated(context, 'unggah_foto_laporan'),
                 style: GoogleFonts.lato(
                   fontSize: 12,
                 ),
               ),
               const SizedBox(height: 13),
-              Container(
-                decoration: BoxDecoration(
-                  color: ConfigColor.colorMenu.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: ConfigColor.colorWhite.withOpacity(0.5),
-                  ),
-                ),
-                child: TextFormField(
-                  controller: _pinController3,
-                  textAlign: TextAlign.left,
-                  keyboardType: TextInputType.phone,
-                  textCapitalization: TextCapitalization.words,
-                  decoration: InputDecoration(
-                    focusedBorder: InputBorder.none,
-                    enabledBorder: InputBorder.none,
-                    hintStyle: TextStyle(
-                      fontSize: 13,
-                      color: ConfigColor.colorMenu.withOpacity(0.8),
+              Row(
+                children: [
+                  SizedBox(
+                    child: Container(
+                      height: 100,
+                      width: MediaQuery.of(context).size.width - 270,
+                      decoration: BoxDecoration(
+                        color: ConfigColor.colorMenu.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: ConfigColor.colorWhite.withOpacity(0.5),
+                        ),
+                      ),
+                      child: Center(
+                        child: Icon(
+                          Icons.file_upload_outlined,
+                          color: ConfigColor.colorMenu.withOpacity(0.8),
+                        ),
+                      ),
                     ),
-                    hintText: getTranslated(context, 'Chose Report'),
-                    floatingLabelBehavior: FloatingLabelBehavior.auto,
-                    contentPadding: const EdgeInsets.symmetric(
-                        vertical: 15, horizontal: 15),
                   ),
-                ),
+                ],
               ),
               const SizedBox(height: 40),
               SizedBox(
@@ -168,7 +164,7 @@ class _PageTambahLaporanState extends State<PageTambahLaporan> {
                     ),
                   ),
                   child: Text(
-                    'Kirim Laporan',
+                    getTranslated(context, 'kirim_laporan'),
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,

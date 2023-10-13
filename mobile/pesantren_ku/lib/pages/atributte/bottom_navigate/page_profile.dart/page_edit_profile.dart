@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:pesantren_ku/utils/config/config.dart';
 import 'package:intl/intl.dart';
 import 'package:pesantren_ku/utils/localization/localization_constans.dart';
+import 'package:pesantren_ku/widget/list_gender.dart';
 import 'package:pesantren_ku/widget/picker_date.dart';
 
 class PageUbahProfil extends StatefulWidget {
@@ -20,9 +21,13 @@ class _PageUbahProfilState extends State<PageUbahProfil> {
       TextEditingController();
   final TextEditingController _controllerTempatLahir = TextEditingController();
   final TextEditingController _controllerNIK = TextEditingController();
+  final TextEditingController _controllerNISN = TextEditingController();
   final TextEditingController _controllerTanggalLahir = TextEditingController();
   final TextEditingController _controllerTelpon = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final TextEditingController _controllerGender = TextEditingController();
+  final List<Map<String, dynamic>> _jenisGender = ListGender().getListGender;
+  int? _genderSelected;
 
   DateTime? _tglLahir;
   @override
@@ -54,7 +59,7 @@ class _PageUbahProfilState extends State<PageUbahProfil> {
             },
           ),
           title: Text(
-            getTranslated(context, 'edit_profil'),
+            getTranslated(context, 'ubah_profil'),
             style: Theme.of(context).textTheme.displayLarge!.copyWith(
                   fontSize: 19,
                 ),
@@ -73,7 +78,13 @@ class _PageUbahProfilState extends State<PageUbahProfil> {
             child: ListView(
               padding: const EdgeInsets.all(20),
               children: <Widget>[
-                Container(
+                Text(
+                  getTranslated(context, 'informasi_pribadi'),
+                  style: Theme.of(context).textTheme.headlineMedium,
+                  textAlign: TextAlign.left,
+                ),
+                const SizedBox(height: 15),
+                DecoratedBox(
                   decoration: BoxDecoration(
                     color: ConfigColor.colorMenu.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(10),
@@ -93,6 +104,7 @@ class _PageUbahProfilState extends State<PageUbahProfil> {
                       hintText: getTranslated(context, 'nama'),
                       hintStyle: const TextStyle(
                         color: Colors.grey,
+                        fontStyle: FontStyle.italic,
                         fontSize: 12,
                       ),
                       floatingLabelBehavior: FloatingLabelBehavior.auto,
@@ -108,7 +120,7 @@ class _PageUbahProfilState extends State<PageUbahProfil> {
                   ),
                 ),
                 const SizedBox(height: 15),
-                Container(
+                DecoratedBox(
                   decoration: BoxDecoration(
                     color: ConfigColor.colorMenu.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(10),
@@ -127,6 +139,7 @@ class _PageUbahProfilState extends State<PageUbahProfil> {
                       enabledBorder: InputBorder.none,
                       hintStyle: const TextStyle(
                         color: Colors.grey,
+                        fontStyle: FontStyle.italic,
                         fontSize: 12,
                       ),
                       hintText: getTranslated(context, 'Email'),
@@ -144,11 +157,49 @@ class _PageUbahProfilState extends State<PageUbahProfil> {
                     },
                   ),
                 ),
-                const Divider(height: 40),
-                const SizedBox(
-                  height: 15,
+                const SizedBox(height: 15),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: ConfigColor.colorMenu.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: ConfigColor.colorWhite.withOpacity(0.5),
+                    ),
+                  ),
+                  child: TextFormField(
+                    controller: _controllerTelpon,
+                    textAlign: TextAlign.left,
+                    keyboardType: TextInputType.phone,
+                    decoration: InputDecoration(
+                      border: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      hintStyle: const TextStyle(
+                        color: Colors.grey,
+                        fontSize: 12,
+                        fontStyle: FontStyle.italic,
+                      ),
+                      hintText: getTranslated(context, 'nomor_telepon'),
+                      floatingLabelBehavior: FloatingLabelBehavior.auto,
+                      contentPadding: const EdgeInsets.symmetric(
+                          vertical: 15, horizontal: 15),
+                    ),
+                    validator: (String? value) {
+                      if (value == null || value.isEmpty) {
+                        return '${getTranslated(context, 'nomor_telepon')} ${getTranslated(context, 'wajib')}';
+                      }
+                      return null;
+                    },
+                  ),
                 ),
-                Container(
+                const Divider(height: 40),
+                Text(
+                  getTranslated(context, 'alamat_lengkap'),
+                  style: Theme.of(context).textTheme.headlineMedium,
+                  textAlign: TextAlign.left,
+                ),
+                const SizedBox(height: 15),
+                DecoratedBox(
                   decoration: BoxDecoration(
                     color: ConfigColor.colorMenu.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(10),
@@ -169,6 +220,7 @@ class _PageUbahProfilState extends State<PageUbahProfil> {
                       hintStyle: const TextStyle(
                         color: Colors.grey,
                         fontSize: 12,
+                        fontStyle: FontStyle.italic,
                       ),
                       hintText: getTranslated(context, 'alamat'),
                       floatingLabelBehavior: FloatingLabelBehavior.auto,
@@ -190,7 +242,7 @@ class _PageUbahProfilState extends State<PageUbahProfil> {
                   textAlign: TextAlign.left,
                 ),
                 const SizedBox(height: 15),
-                Container(
+                DecoratedBox(
                   decoration: BoxDecoration(
                     color: ConfigColor.colorMenu.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(10),
@@ -210,6 +262,7 @@ class _PageUbahProfilState extends State<PageUbahProfil> {
                       hintStyle: const TextStyle(
                         color: Colors.grey,
                         fontSize: 12,
+                        fontStyle: FontStyle.italic,
                       ),
                       hintText: getTranslated(context, 'tempat_lahir'),
                       floatingLabelBehavior: FloatingLabelBehavior.auto,
@@ -225,7 +278,7 @@ class _PageUbahProfilState extends State<PageUbahProfil> {
                   ),
                 ),
                 const SizedBox(height: 15),
-                Container(
+                DecoratedBox(
                   decoration: BoxDecoration(
                     color: ConfigColor.colorMenu.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(10),
@@ -243,6 +296,7 @@ class _PageUbahProfilState extends State<PageUbahProfil> {
                       enabledBorder: InputBorder.none,
                       hintStyle: const TextStyle(
                         color: Colors.grey,
+                        fontStyle: FontStyle.italic,
                         fontSize: 12,
                       ),
                       hintText: getTranslated(context, 'tanggal_lahir'),
@@ -267,6 +321,71 @@ class _PageUbahProfilState extends State<PageUbahProfil> {
                     },
                   ),
                 ),
+                const SizedBox(height: 15),
+                Theme(
+                  data: ThemeData(
+                    dividerColor: Colors.transparent,
+                  ),
+                  child: PopupMenuButton<Map<String, dynamic>>(
+                    onSelected: (Map<String, dynamic> result) {
+                      _controllerGender.text = result['list_gender'] as String;
+                      setState(() {
+                        _genderSelected = result['id'] as int;
+                      });
+                    },
+                    itemBuilder: (BuildContext context) =>
+                        List<PopupMenuItem<Map<String, dynamic>>>.generate(
+                      _jenisGender.length,
+                      (int i) {
+                        return PopupMenuItem<Map<String, dynamic>>(
+                          value: _jenisGender[i],
+                          child: Text(
+                            _jenisGender[i]['list_gender'] as String,
+                            style: Theme.of(context).textTheme.bodyMedium,
+                            textAlign: TextAlign.right,
+                          ),
+                        );
+                      },
+                    ),
+                    padding: EdgeInsets.zero,
+                    offset: const Offset(0, 60),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                    ),
+                    splashRadius: 15,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: ConfigColor.colorMenu.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: ConfigColor.colorWhite.withOpacity(0.5),
+                        ),
+                      ),
+                      child: TextFormField(
+                        enabled: false,
+                        controller: _controllerGender,
+                        textAlign: TextAlign.left,
+                        keyboardType: TextInputType.streetAddress,
+                        decoration: InputDecoration(
+                          border: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          hintText: getTranslated(context, 'jenis_kelamin'),
+                          hintStyle: const TextStyle(
+                            color: Colors.grey,
+                            fontStyle: FontStyle.italic,
+                            fontSize: 12,
+                          ),
+                          floatingLabelBehavior: FloatingLabelBehavior.auto,
+                          contentPadding: const EdgeInsets.symmetric(
+                            vertical: 15,
+                            horizontal: 15,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
                 const Divider(height: 40),
                 Text(
                   getTranslated(context, 'nomor_induk_kependudukan'),
@@ -274,7 +393,7 @@ class _PageUbahProfilState extends State<PageUbahProfil> {
                   textAlign: TextAlign.left,
                 ),
                 const SizedBox(height: 15),
-                Container(
+                DecoratedBox(
                   decoration: BoxDecoration(
                     color: ConfigColor.colorMenu.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(10),
@@ -292,6 +411,7 @@ class _PageUbahProfilState extends State<PageUbahProfil> {
                       enabledBorder: InputBorder.none,
                       hintStyle: const TextStyle(
                         color: Colors.grey,
+                        fontStyle: FontStyle.italic,
                         fontSize: 12,
                       ),
                       hintText: getTranslated(context, 'NIK'),
@@ -309,12 +429,12 @@ class _PageUbahProfilState extends State<PageUbahProfil> {
                 ),
                 const Divider(height: 40),
                 Text(
-                  getTranslated(context, 'nomor_handphone'),
+                  getTranslated(context, 'nomor_induk_siswa_nasional'),
                   style: Theme.of(context).textTheme.headlineMedium,
                   textAlign: TextAlign.left,
                 ),
                 const SizedBox(height: 15),
-                Container(
+                DecoratedBox(
                   decoration: BoxDecoration(
                     color: ConfigColor.colorMenu.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(10),
@@ -323,7 +443,7 @@ class _PageUbahProfilState extends State<PageUbahProfil> {
                     ),
                   ),
                   child: TextFormField(
-                    controller: _controllerTelpon,
+                    controller: _controllerNISN,
                     textAlign: TextAlign.left,
                     keyboardType: TextInputType.phone,
                     decoration: InputDecoration(
@@ -331,15 +451,16 @@ class _PageUbahProfilState extends State<PageUbahProfil> {
                       hintStyle: const TextStyle(
                         color: Colors.grey,
                         fontSize: 12,
+                        fontStyle: FontStyle.italic,
                       ),
-                      hintText: getTranslated(context, 'nomor_telepon'),
+                      hintText: getTranslated(context, 'NISN'),
                       floatingLabelBehavior: FloatingLabelBehavior.auto,
                       contentPadding: const EdgeInsets.symmetric(
                           vertical: 15, horizontal: 15),
                     ),
                     validator: (String? value) {
                       if (value == null || value.isEmpty) {
-                        return '${getTranslated(context, 'nomor_telepon')} ${getTranslated(context, 'wajib')}';
+                        return '${getTranslated(context, 'NISN')} ${getTranslated(context, 'wajib')}';
                       }
                       return null;
                     },

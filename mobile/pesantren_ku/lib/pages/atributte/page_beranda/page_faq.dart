@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pesantren_ku/utils/config/config.dart';
+import 'package:pesantren_ku/utils/localization/localization_constans.dart';
 import 'package:pesantren_ku/widget/custom_back_button.dart';
 import 'package:pesantren_ku/widget/custom_faq.dart';
 
@@ -15,7 +16,7 @@ class PageFaq extends StatelessWidget {
         elevation: 0.0,
         leading: const ButtonBack(),
         title: Text(
-          'Tanya Jawab',
+          getTranslated(context, 'tanya_jawab'),
           style: TextStyle(
             color: ConfigColor.colorWhite,
           ),

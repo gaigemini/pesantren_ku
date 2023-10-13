@@ -48,7 +48,7 @@ class _PageSettState extends State<PageSett> {
         shadowColor: ConfigColor.colorMenu,
         leading: const ButtonBack(),
         title: Text(
-          getTranslated(context, 'Pengaturan'),
+          getTranslated(context, 'pengaturan'),
           style: TextStyle(
             fontSize: 18,
             letterSpacing: 0.5,

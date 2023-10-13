@@ -54,7 +54,7 @@ class _PageGantiPassState extends State<PageGantiPass> {
                 child: TextFormField(
                   controller: _pinController1,
                   textAlign: TextAlign.left,
-                  keyboardType: TextInputType.phone,
+                  keyboardType: TextInputType.name,
                   textCapitalization: TextCapitalization.words,
                   decoration: InputDecoration(
                     hintStyle: TextStyle(
@@ -64,8 +64,7 @@ class _PageGantiPassState extends State<PageGantiPass> {
                     border: InputBorder.none,
                     focusedBorder: InputBorder.none,
                     enabledBorder: InputBorder.none,
-                    hintText:
-                        '${getTranslated(context, 'password_lama')} (6 digit)',
+                    hintText: getTranslated(context, 'password_lama'),
                     floatingLabelBehavior: FloatingLabelBehavior.auto,
                     contentPadding: const EdgeInsets.symmetric(
                         vertical: 15, horizontal: 15),
@@ -84,7 +83,7 @@ class _PageGantiPassState extends State<PageGantiPass> {
                 child: TextFormField(
                   controller: _pinController2,
                   textAlign: TextAlign.left,
-                  keyboardType: TextInputType.phone,
+                  keyboardType: TextInputType.name,
                   textCapitalization: TextCapitalization.words,
                   decoration: InputDecoration(
                     border: InputBorder.none,
@@ -94,8 +93,7 @@ class _PageGantiPassState extends State<PageGantiPass> {
                       fontSize: 13,
                       color: ConfigColor.colorMenu.withOpacity(0.8),
                     ),
-                    hintText:
-                        '${getTranslated(context, 'password_baru')} (6 digit)',
+                    hintText: getTranslated(context, 'password_baru'),
                     floatingLabelBehavior: FloatingLabelBehavior.auto,
                     contentPadding: const EdgeInsets.symmetric(
                         vertical: 15, horizontal: 15),
@@ -114,7 +112,7 @@ class _PageGantiPassState extends State<PageGantiPass> {
                 child: TextFormField(
                   controller: _pinController3,
                   textAlign: TextAlign.left,
-                  keyboardType: TextInputType.phone,
+                  keyboardType: TextInputType.name,
                   textCapitalization: TextCapitalization.words,
                   decoration: InputDecoration(
                     border: InputBorder.none,
@@ -124,8 +122,7 @@ class _PageGantiPassState extends State<PageGantiPass> {
                       fontSize: 13,
                       color: ConfigColor.colorMenu.withOpacity(0.8),
                     ),
-                    hintText:
-                        '${getTranslated(context, 'ulangi_password_baru')} (6 digit)',
+                    hintText: getTranslated(context, 'ulangi_password_baru'),
                     floatingLabelBehavior: FloatingLabelBehavior.auto,
                     contentPadding: const EdgeInsets.symmetric(
                         vertical: 15, horizontal: 15),

@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 
-class PageAcara extends StatefulWidget {
-  const PageAcara({super.key});
+class PageChat extends StatefulWidget {
+  const PageChat({super.key});
 
   @override
-  State<PageAcara> createState() => _PageAcaraState();
+  State<PageChat> createState() => _PageChatState();
 }
 
-class _PageAcaraState extends State<PageAcara> {
+class _PageChatState extends State<PageChat> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.background,
       body: const Center(
-        child: Text('Anda Tidak Memiliki Acara'),
+        child: Text('Coming Soon'),
       ),
     );
   }

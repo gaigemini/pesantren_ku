@@ -152,7 +152,7 @@ class _PageTugasState extends State<PageTugas> with TickerProviderStateMixin {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: <Widget>[
                     Text(
-                      'Cari Tugas Anda!',
+                      getTranslated(context, 'cari_tugas_anda'),
                       style: TextStyle(
                         letterSpacing: 0.5,
                         fontWeight: FontWeight.w500,

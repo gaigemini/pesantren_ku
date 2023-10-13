@@ -30,6 +30,11 @@ dependencies:
   custom_date_range_picker: ^1.0.10
   flutter_date_pickers: ^0.4.2
   google_nav_bar: ^5.0.6
+  manage_calendar_events: ^2.0.2
+  permission_handler: ^11.0.0
+  screenshot: ^2.1.0
+  image_gallery_saver: ^2.0.3
+  pinput: ^3.0.1
 
 dev_dependencies:
   flutter_localizations:

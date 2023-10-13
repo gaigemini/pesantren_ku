@@ -32,9 +32,9 @@ class _PageProfileState extends State<PageProfile>
               fontSize: 17,
             ),
           ),
-          message: const Text(
-            'Anda Yakin Ingin Keluar ?',
-            style: TextStyle(
+          message: Text(
+            getTranslated(context, 'anda_yakin_ingin_keluar'),
+            style: const TextStyle(
               wordSpacing: 1,
               fontSize: 15,
             ),
@@ -503,7 +503,7 @@ class _PageProfileState extends State<PageProfile>
                                   ),
                                   const SizedBox(width: 20),
                                   Text(
-                                    'Setting',
+                                    getTranslated(context, 'pengaturan'),
                                     style: TextStyle(
                                       color: ConfigColor.colorGreen1,
                                       fontSize: 15,

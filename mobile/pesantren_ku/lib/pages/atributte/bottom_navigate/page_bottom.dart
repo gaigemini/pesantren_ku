@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
-import 'package:pesantren_ku/pages/atributte/bottom_navigate/bottom/page_acara.dart';
 import 'package:pesantren_ku/pages/atributte/bottom_navigate/bottom/page_beranda.dart';
+import 'package:pesantren_ku/pages/atributte/bottom_navigate/bottom/page_chat.dart';
 import 'package:pesantren_ku/pages/atributte/bottom_navigate/bottom/page_profile.dart';
 import 'package:pesantren_ku/utils/config/config.dart';
 import 'package:pesantren_ku/utils/localization/localization_constans.dart';
@@ -22,7 +22,7 @@ class _PageBottomState extends State<PageBottom> {
         index: _selectedIndex,
         children: const <Widget>[
           PageBeranda(),
-          PageAcara(),
+          PageChat(),
           PageProfile(),
         ],
       ),
@@ -50,8 +50,8 @@ class _PageBottomState extends State<PageBottom> {
                 text: getTranslated(context, 'beranda'),
               ),
               GButton(
-                icon: Icons.event_note_outlined,
-                text: getTranslated(context, 'acara'),
+                icon: Icons.message,
+                text: getTranslated(context, 'Chat'),
               ),
               GButton(
                 icon: Icons.person_pin_outlined,

@@ -144,7 +144,7 @@ class ThemeDataCustom {
       color: ConfigColor.colorWhite,
       shadowColor: Colors.black45,
       elevation: 10,
-      margin: const EdgeInsets.fromLTRB(10, 20, 10, 0),
+      margin: const EdgeInsets.fromLTRB(10, 15, 10, 0),
       shape: RoundedRectangleBorder(
         side: const BorderSide(color: Colors.white70),
         borderRadius: BorderRadius.circular(10),
@@ -292,7 +292,7 @@ class ThemeDataCustom {
     cardTheme: CardTheme(
       color: ConfigColor.colorBlack3,
       elevation: 10,
-      margin: const EdgeInsets.fromLTRB(10, 20, 10, 0),
+      margin: const EdgeInsets.fromLTRB(10, 15, 10, 0),
       shape: RoundedRectangleBorder(
         side: BorderSide(color: ConfigColor.colorBlack3),
         borderRadius: BorderRadius.circular(10),

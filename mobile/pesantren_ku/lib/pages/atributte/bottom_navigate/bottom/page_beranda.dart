@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
+import 'package:pesantren_ku/pages/atributte/lainnya/page_lainnya.dart';
 import 'package:pesantren_ku/pages/atributte/page_beranda/page_buletin.dart';
 import 'package:pesantren_ku/pages/atributte/page_beranda/page_faq.dart';
 import 'package:pesantren_ku/pages/atributte/page_beranda/page_histori.dart';
@@ -30,6 +31,7 @@ class _PageBerandaState extends State<PageBeranda> {
   );
 
   late bool _isLoading;
+  bool absenPulangDone = false;
 
   @override
   void initState() {
@@ -53,7 +55,7 @@ class _PageBerandaState extends State<PageBeranda> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  'Attendance',
+                  getTranslated(context, 'kehadiran'),
                   style: GoogleFonts.lato(
                     fontSize: 17,
                     fontWeight: FontWeight.w400,
@@ -69,7 +71,7 @@ class _PageBerandaState extends State<PageBeranda> {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  'Anda akan melakukan absen masuk di: ',
+                  getTranslated(context, 'anda_akan_melakukan_absen_masuk_di'),
                   style: GoogleFonts.lato(
                     wordSpacing: 1,
                     letterSpacing: 1,
@@ -106,6 +108,9 @@ class _PageBerandaState extends State<PageBeranda> {
                         onPressed: () {
                           Navigator.pop(context);
                           _showAbsenFinish();
+                          setState(() {
+                            absenPulangDone = true;
+                          });
                         },
                         child: const Text('OK'),
                         style: TextButton.styleFrom(
@@ -144,7 +149,7 @@ class _PageBerandaState extends State<PageBeranda> {
                         height: 20,
                         width: 100,
                         child: Text(
-                          'Please Wait...',
+                          getTranslated(context, 'tunggu_sebentar'),
                           style: GoogleFonts.lato(
                             wordSpacing: 1,
                             fontSize: 15,
@@ -193,7 +198,7 @@ class _PageBerandaState extends State<PageBeranda> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  'Berhasil!',
+                  getTranslated(context, 'berhasil'),
                   style: GoogleFonts.lato(
                     fontSize: 17,
                     fontWeight: FontWeight.w400,
@@ -209,7 +214,10 @@ class _PageBerandaState extends State<PageBeranda> {
                 ),
                 const SizedBox(height: 13),
                 Text(
-                  'Data telah berhasil di record pada pukul',
+                  getTranslated(
+                    context,
+                    'data_telah_berhasil_disimpan_pada_pukul',
+                  ),
                   style: GoogleFonts.lato(
                     wordSpacing: 1,
                     letterSpacing: 1,
@@ -257,11 +265,10 @@ class _PageBerandaState extends State<PageBeranda> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
-      print(constraints.maxWidth);
       return Scaffold(
         backgroundColor: Theme.of(context).colorScheme.background,
         appBar: AppBar(
-          backgroundColor: Theme.of(context).colorScheme.background,
+          backgroundColor: ConfigColor.colorGreen1,
           automaticallyImplyLeading: false,
           elevation: 0,
           title: Text(
@@ -269,9 +276,7 @@ class _PageBerandaState extends State<PageBeranda> {
             style: GoogleFonts.lato(
               wordSpacing: 2,
               fontSize: 20,
-              color: Theme.of(context).brightness == ThemeMode.dark
-                  ? Colors.white
-                  : ConfigColor.colorBlack,
+              color: ConfigColor.colorWhite,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -290,7 +295,7 @@ class _PageBerandaState extends State<PageBeranda> {
               icon: Icon(
                 Icons.notifications,
                 size: 30,
-                color: ConfigColor.colorGreen1,
+                color: ConfigColor.colorWhite,
               ),
             ),
           ],
@@ -312,8 +317,8 @@ class _PageBerandaState extends State<PageBeranda> {
           children: <Widget>[
             Container(
               height: 230,
-              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-              margin: const EdgeInsets.symmetric(horizontal: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 25),
+              margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
               width: MediaQuery.of(context).size.width,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(2),
@@ -323,7 +328,10 @@ class _PageBerandaState extends State<PageBeranda> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(
-                    'Yasasan Pendidikan Islam Haji Masri',
+                    getTranslated(
+                      context,
+                      'yayasan_pendidikan_islam_haji_masri',
+                    ),
                     style: GoogleFonts.lato(
                       wordSpacing: 1,
                       fontSize: 16,
@@ -356,15 +364,18 @@ class _PageBerandaState extends State<PageBeranda> {
                           ),
                           const SizedBox(height: 10),
                           Text(
-                            getTranslated(
-                                context, 'silahkan_lakukan_absen_masuk'),
+                            absenPulangDone
+                                ? getTranslated(
+                                    context, 'silakan_lakukan_absen_keluar')
+                                : getTranslated(
+                                    context, 'silahkan_lakukan_absen_masuk'),
                             style: GoogleFonts.lato(
                               wordSpacing: 2,
                               fontSize: 10,
                               fontWeight: FontWeight.w400,
                             ),
                           ),
-                          const SizedBox(height: 7),
+                          const SizedBox(height: 10),
                           TextButton(
                             onPressed: () {
                               setState(() {
@@ -376,7 +387,9 @@ class _PageBerandaState extends State<PageBeranda> {
                               backgroundColor: ConfigColor.colorGreen1,
                             ),
                             child: Text(
-                              getTranslated(context, 'absen_masuk'),
+                              absenPulangDone
+                                  ? getTranslated(context, 'absen_keluar')
+                                  : getTranslated(context, 'absen_masuk'),
                               style: TextStyle(
                                 color: Colors.white,
                               ),
@@ -387,12 +400,14 @@ class _PageBerandaState extends State<PageBeranda> {
                       if (constraints.maxWidth > 300)
                         Column(
                           children: <Widget>[
-                            const SizedBox(height: 15),
+                            const SizedBox(height: 10),
                             SizedBox(
                               height: 140,
                               width: 170,
                               child: Image.asset(
-                                'assets/images/working.png',
+                                absenPulangDone
+                                    ? 'assets/images/delivery-man.png'
+                                    : 'assets/images/working.png',
                               ),
                             ),
                           ],
@@ -402,9 +417,7 @@ class _PageBerandaState extends State<PageBeranda> {
                 ],
               ),
             ),
-            const SizedBox(height: 20),
             Column(
-              //physics: BouncingScrollPhysics(),
               children: <Widget>[
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -623,7 +636,14 @@ class _PageBerandaState extends State<PageBeranda> {
                                     ConfigColor.colorMenu.withOpacity(0.2),
                                 child: IconButton(
                                   splashColor: Colors.transparent,
-                                  onPressed: () {},
+                                  onPressed: () {
+                                    Navigator.push(
+                                        context,
+                                        PageTransition<void>(
+                                          child: const PageLainnya(),
+                                          type: PageTransitionType.rightToLeft,
+                                        ));
+                                  },
                                   icon: Icon(Icons.more_horiz_outlined),
                                 ),
                               ),
@@ -679,7 +699,7 @@ class _PageBerandaState extends State<PageBeranda> {
                     ],
                   ),
                 ),
-                const SizedBox(height: 40),
+                const SizedBox(height: 30),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 15),
                   child: Row(
@@ -757,41 +777,41 @@ class _PageBerandaState extends State<PageBeranda> {
   }
 }
 
-class Loading extends StatelessWidget {
-  const Loading({
-    super.key,
-  });
+// class Loading extends StatelessWidget {
+//   const Loading({
+//     super.key,
+//   });
 
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Row(
-            children: <Widget>[
-              Container(
-                height: 10,
-                width: 50,
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.3),
-                  borderRadius: BorderRadius.circular(5),
-                ),
-              ),
-              const SizedBox(width: 5),
-              Container(
-                height: 10,
-                width: 50,
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.3),
-                  borderRadius: BorderRadius.circular(5),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return Padding(
+//       padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+//       child: Column(
+//         crossAxisAlignment: CrossAxisAlignment.start,
+//         children: <Widget>[
+//           Row(
+//             children: <Widget>[
+//               Container(
+//                 height: 10,
+//                 width: 50,
+//                 decoration: BoxDecoration(
+//                   color: Colors.white.withOpacity(0.3),
+//                   borderRadius: BorderRadius.circular(5),
+//                 ),
+//               ),
+//               const SizedBox(width: 5),
+//               Container(
+//                 height: 10,
+//                 width: 50,
+//                 decoration: BoxDecoration(
+//                   color: Colors.white.withOpacity(0.3),
+//                   borderRadius: BorderRadius.circular(5),
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }

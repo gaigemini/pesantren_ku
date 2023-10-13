@@ -2,7 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:pesantren_ku/pages/atributte/page_splash/page_splash_screen.dart';
+import 'package:pesantren_ku/pages/atributte/bottom_navigate/page_bottom.dart';
 import 'package:pesantren_ku/utils/config/change_statusbar_color.dart';
 import 'package:pesantren_ku/utils/config/config.dart';
 import 'package:pesantren_ku/utils/localization/custom_localization.dart';
@@ -103,8 +103,8 @@ class _MainContainerState extends State<MainContainer> {
                   }
                   return supportedLocales.first;
                 },
-                home: const PageSplashScreen(),
-                //home: const PageBottom(),
+                //home: const PageSplashScreen(),
+                home: const PageBottom(),
               )
             : const Center(
                 child: CircularProgressIndicator(),

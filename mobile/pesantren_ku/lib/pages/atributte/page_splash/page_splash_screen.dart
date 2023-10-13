@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:pesantren_ku/pages/atributte/bottom_navigate/page_bottom.dart';
+import 'package:pesantren_ku/pages/atributte/daftar_page/page_daftar.dart';
 import 'package:pesantren_ku/utils/config/config.dart';
 
 class PageSplashScreen extends StatefulWidget {
@@ -19,7 +19,7 @@ class _PageSplashScreenState extends State<PageSplashScreen> {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: ((context) => const PageBottom()),
+          builder: ((context) => const DaftarPage()),
         ),
       );
     });

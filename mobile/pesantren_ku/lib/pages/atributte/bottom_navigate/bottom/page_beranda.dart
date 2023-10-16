@@ -43,8 +43,6 @@ class _PageBerandaState extends State<PageBeranda> {
   bool isAbsen = false;
   geo.Position? position;
 
-  String alamatAbsen = '';
-
   void initAbsen() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     setState(() {
@@ -89,7 +87,7 @@ class _PageBerandaState extends State<PageBeranda> {
     super.initState();
   }
 
-  void _showAttendance() {
+  void _showAttendance(String alamat) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -130,7 +128,7 @@ class _PageBerandaState extends State<PageBeranda> {
                 ),
                 const SizedBox(height: 15),
                 Text(
-                  alamatAbsen,
+                  alamat,
                   style: GoogleFonts.lato(
                     height: 1.5,
                     wordSpacing: 1,
@@ -158,8 +156,7 @@ class _PageBerandaState extends State<PageBeranda> {
                           final SharedPreferences prefs = await SharedPreferences.getInstance();
                           prefs.setBool(Config.isAbsenString, !isAbsen);
                           setState(() => isAbsen = !isAbsen );
-                          // if(mounted) Navigator.pop(context);
-
+                          if(mounted) Navigator.pop(context);
                           _showAbsenFinish();
                         },
                         child: const Text('OK'),
@@ -176,61 +173,6 @@ class _PageBerandaState extends State<PageBeranda> {
         );
       },
     );
-  }
-
-  void _showWait() {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          content: Padding(
-            padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
-            child: SizedBox(
-              height: 30,
-              width: 60,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: <Widget>[
-                  Row(
-                    children: <Widget>[
-                      spinkit,
-                      const SizedBox(width: 10),
-                      SizedBox(
-                        height: 20,
-                        width: 100,
-                        child: Text(
-                          getTranslated(context, 'tunggu_sebentar'),
-                          style: GoogleFonts.lato(
-                            wordSpacing: 1,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-        );
-      },
-    );
-    Future.delayed(const Duration(milliseconds: 500), () {
-      Navigator.of(context).pop();
-      // _showAttendance();
-      if (!_isLoading) {
-        _showWait();
-        setState(() {
-          _isLoading = true;
-        });
-      } else {
-        _showAttendance();
-        setState(() {
-          _isLoading = false;
-        });
-      }
-    });
   }
 
   void _showAbsenFinish() {
@@ -433,20 +375,13 @@ class _PageBerandaState extends State<PageBeranda> {
                             TextButton(
                               onPressed: () {
                                 if(position!=null){
+                                  setState(() => _isLoading = true );
                                   placemarkFromCoordinates(position!.latitude, position!.longitude, localeIdentifier: 'en').then((value) async {
-                                    setState(() {
-                                      alamatAbsen = '${value[0].name}, ${value[0].street}, ${value[0].locality}, ${value[0].subAdministrativeArea}, ${value[0].administrativeArea} ${value[0].postalCode}';
-                                    });
+                                    _showAttendance('${value[0].name}, ${value[0].street}, ${value[0].locality}, ${value[0].subAdministrativeArea}, ${value[0].administrativeArea} ${value[0].postalCode}');
                                   });
                                 } else {
                                   _getLocation();
                                 }
-
-                                setState(() {
-                                  _isLoading = true;
-                                });
-                                _showWait();
-
                               },
                               style: TextButton.styleFrom(
                                 backgroundColor: ConfigColor.colorGreen1,

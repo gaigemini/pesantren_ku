@@ -128,6 +128,7 @@ class _MainContainerState extends State<MainContainer> {
                   GlobalWidgetsLocalizations.delegate,
                   GlobalCupertinoLocalizations.delegate,
                 ],
+                initialRoute: '/',
                 localeResolutionCallback:
                     (Locale? locale, Iterable<Locale> supportedLocales) {
                   for (final Locale supportedLocale in supportedLocales) {

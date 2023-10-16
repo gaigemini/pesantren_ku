@@ -57,11 +57,13 @@ Future<void> doLoginToServer(BuildContext context, String username, String passw
                 final dynamic data = valueBaseUser['data'];
                 if(data['verify_account'] == AccountVerificationStatus.verified.value){
                   await changePrefsLogin(AppAccountModel(email: username, token: value['token'] as String, name: statusValue['name'] as String, password: password, loginMethod: LoginMethod.userNamePass));
-                  await Navigator.pushAndRemoveUntil(
-                    context,
-                    MaterialPageRoute<void>(builder: (_) => MyApp()),
-                    (Route<void> route) => false,
-                  );
+                  if(context.mounted){
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute<void>(builder: (_) => const MyApp()),
+                      (Route<void> route) => false,
+                    );
+                  }
                 } else {
                   fetchDataCbor(
                     'auth-public/register-request-otp',
@@ -81,11 +83,13 @@ Future<void> doLoginToServer(BuildContext context, String username, String passw
                         date: DateTime.now().add(const Duration(seconds: 300)).toIso8601String(),
                       );
                       await changePrefsVerification(verificationModel);
-                      await Navigator.pushAndRemoveUntil(
-                        context,
-                        MaterialPageRoute<Widget>(builder: (_) => EmailVerification(verificationModel: verificationModel,),),
-                        (Route<void> route) => false,
-                      );
+                      if(context.mounted){
+                        Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute<Widget>(builder: (_) => EmailVerification(verificationModel: verificationModel,),),
+                          (Route<void> route) => false,
+                        );
+                      }
                     } else {
                       showToast(value.containsKey('message') ? value['message'].toString() : (getTranslated(context, 'error_server')));
                     }

@@ -52,11 +52,13 @@ Future<void> doLoginWithGoogle(BuildContext context, Function({required bool sta
                       final dynamic data = valueBaseUser['data'];
                       if(data['verify_account'] == AccountVerificationStatus.verified.value){
                         await changePrefsLogin(AppAccountModel(email: googleSignInAccount.email, token: value['token'] as String, name: data['name'] as String, password: data.containsKey('password') == true ? data['password'] as String : '', loginMethod: LoginMethod.google));
-                        await Navigator.pushAndRemoveUntil(
-                          context,
-                          MaterialPageRoute<void>(builder: (_) => MyApp()),
-                              (Route<void> route) => false,
-                        );
+                        if(context.mounted){
+                          Navigator.pushAndRemoveUntil(
+                            context,
+                            MaterialPageRoute<void>(builder: (_) => const MyApp()),
+                            (Route<void> route) => false,
+                          );
+                        }
                       }
                     }
                   });
